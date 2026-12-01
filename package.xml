@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>cpp_pubsub</name>
+  <name>ros2_learning</name>
   <version>1.0.0</version>
-  <description>Example minimal pub/sub node</description>
+  <description>Example pub/sub node</description>
   <maintainer email="arne.zaun@stud.tu-darmstadt.de">frankj</maintainer>
   <license>Apache-2.0</license>
 
