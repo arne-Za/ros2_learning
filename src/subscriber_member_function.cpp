@@ -14,6 +14,7 @@
 
 #include <functional>
 #include <memory>
+#include <string>
 
 #include "rclcpp/rclcpp.hpp"
 #include "std_msgs/msg/string.hpp"
@@ -28,14 +29,24 @@ public:
   {
     subscription_ = this->create_subscription<std_msgs::msg::String>(
       "topic", 10, std::bind(&MinimalSubscriber::topic_callback, this, _1));
+    publisher_ = this->create_publisher<std_msgs::msg::String>("topic_2", 10);
+
   }
 
 private:
   void topic_callback(const std_msgs::msg::String & msg) const
   {
     RCLCPP_INFO(this->get_logger(), "I heard: '%s'", msg.data.c_str());
+
+    // Publisher message
+    auto message = std_msgs::msg::String();
+    message.data = "Hello, universe! ";
+    RCLCPP_INFO(this->get_logger(), "Publishing: '%s'", message.data.c_str());
+    publisher_->publish(message);
   }
+
   rclcpp::Subscription<std_msgs::msg::String>::SharedPtr subscription_;
+  rclcpp::Publisher<std_msgs::msg::String>::SharedPtr publisher_; // Needed pointer for publisher_
 };
 
 int main(int argc, char * argv[])
